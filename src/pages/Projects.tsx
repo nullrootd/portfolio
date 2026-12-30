@@ -25,73 +25,46 @@ const Projects: React.FC = () => {
       if (card) observer.observe(card);
     });
 
-    return () => {
-      cardRefs.current.forEach((card) => {
-        if (card) observer.unobserve(card);
-      });
-    };
+    return () => observer.disconnect();
   }, []);
 
   const projects = [
     {
-      title: 'Discord Selfbot Analytics',
-      description: 'Uma ferramenta avançada de análise de dados para Discord, desenvolvida com TypeScript. Permite rastrear atividades de usuários, última mensagem enviada e status em chamadas de voz em tempo real.',
-      longDescription: 'Este projeto demonstra integração avançada com a API do Discord e manipulação de dados em tempo real. Inclui recursos como rastreamento de status de voz, histórico de mensagens e análise de atividade do usuário.',
-      tags: ['TypeScript', 'Discord API', 'Data Analysis'],
+      title: "Gunther's Guide",
+      description: 'Mod para Stardew Valley que acompanha a coleção de 95 itens do museu sem sair do jogo.',
       features: [
-        'Rastreamento de status em tempo real',
-        'Análise de atividade do usuário',
-        'Monitoramento de chamadas de voz',
-        'Interface de linha de comando intuitiva'
+        'Barra de progresso e status de cada item',
+        'Busca e filtros',
+        'Alerta de itens prontos para doar',
+        'Interface em português e inglês'
       ],
-      techStack: ['TypeScript', 'Node.js', 'Discord.js'],
-      link: 'https://github.com/gethigheasy/selfbot-data-checker',
-      gradient: 'from-blue-500 to-cyan-500'
-    },
-    {
-      title: 'React ToDo List',
-      description: 'Uma aplicação moderna de lista de tarefas construída com React e TailwindCSS, oferecendo uma experiência de usuário fluida e responsiva.',
-      longDescription: 'Aplicação web moderna que demonstra boas práticas de desenvolvimento React, incluindo gerenciamento de estado, componentes reutilizáveis e design responsivo.',
-      tags: ['React', 'TailwindCSS', 'TypeScript'],
-      features: [
-        'Interface moderna e minimalista',
-        'Persistência de dados local',
-        'Design totalmente responsivo',
-        'Animações suaves'
-      ],
-      techStack: ['React', 'TailwindCSS', 'TypeScript'],
-      link: 'https://github.com/gethigheasy/todolist-react',
-      gradient: 'from-purple-500 to-pink-500'
-    },
-    {
-      title: 'makehasu',
-      description: 'Um projeto open source de destaque, focado em automação, integração e utilidades para comunidades Discord. Repositório principal do bot makehasu.',
-      longDescription: 'O makehasu é um bot de Discord robusto, com múltiplas funcionalidades para servidores, automação de tarefas, integração com APIs e comandos customizados.',
-      tags: ['Discord', 'Bot', 'Open Source'],
-      features: [
-        'Automação de tarefas',
-        'Comandos customizados',
-        'Integração com múltiplas APIs',
-        'Fácil de configurar e escalar'
-      ],
-      techStack: ['TypeScript', 'Node.js', 'Discord.js'],
-      link: 'https://github.com/Vordlex/makehasu',
+      techStack: ['C#', '.NET', 'SMAPI'],
+      link: 'https://github.com/nullrootd/Stardew-Museum-Tip-PT-BR',
       gradient: 'from-green-500 to-emerald-500'
     },
     {
-      title: 'makehasu-website',
-      description: 'Website e painel de controle do bot makehasu, com dashboard para administração e estatísticas em tempo real.',
-      longDescription: 'Sou desenvolvedor principal e contribuidor deste projeto, que é o painel web do bot makehasu. O bot está presente em dois servidores, totalizando quase 25 mil membros, e oferece administração, estatísticas e integração direta com o Discord.',
-      tags: ['Discord', 'Bot', 'Painel', 'Dashboard'],
+      title: 'Bridgenautica',
+      description: 'SDK de código aberto em C++ para criar mods de Subnautica.',
       features: [
-        'Dashboard de administração',
-        'Estatísticas em tempo real',
-        'Gerenciamento de permissões',
-        'Integração total com o Discord'
+        'Hooks em funções do jogo com MinHook',
+        'API simples para criar mods',
+        'Modo de compilação sem o jogo instalado',
+        'Exemplo incluído no repositório'
       ],
-      techStack: ['TypeScript', 'React', 'Node.js', 'Discord.js'],
-      link: 'https://github.com/gethigheasy/makehasu-website',
-      gradient: 'from-orange-500 to-red-500'
+      techStack: ['C++', 'CMake', 'MinHook'],
+      link: 'https://github.com/nullrootd/bridgenautica',
+      gradient: 'from-blue-500 to-cyan-500'
+    },
+    {
+      title: 'Lista de tarefas',
+      description: 'Projeto de estudo em React para praticar componentes, formulários e estado.',
+      features: [
+        'Adição de tarefas por formulário',
+        'Validação de campo vazio'
+      ],
+      techStack: ['React', 'JavaScript', 'CSS'],
+      link: 'https://github.com/nullrootd/todolist-react',
+      gradient: 'from-purple-500 to-pink-500'
     }
   ];
 

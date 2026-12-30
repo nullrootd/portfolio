@@ -172,10 +172,7 @@ const Home: React.FC = () => {
     }
   };
 
-  const skills = [
-    'TypeScript', 'React', 'Node.js', 'Discord.js', 
-    'TailwindCSS', 'Python', 'Git', 'Linux'
-  ];
+  const skills = ['Python', 'JavaScript', 'C'];
 
   return (
     <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#0a0a0a] via-[#111111] to-[#0a0a0a] px-4 overflow-y-auto">
@@ -220,7 +217,7 @@ const Home: React.FC = () => {
             <div className="flex items-center justify-center gap-1 mt-0">
               <span className="text-gray-400 text-[10px] md:text-xs">{getStatusText(discordData?.discord_status || 'offline')}</span>
               <span className="text-gray-600 text-[10px]">•</span>
-              <span className="text-gray-400 text-[10px] md:text-xs">Desenvolvedor Full Stack</span>
+              <span className="text-gray-400 text-[10px] md:text-xs">Estudante de ADS</span>
             </div>
           </div>
         </div>
@@ -229,10 +226,9 @@ const Home: React.FC = () => {
         <div className="w-full border-t border-[#1a1a1a] pt-2 mt-1">
           <h2 className="text-base md:text-lg font-bold text-white mb-1 text-center">Sobre Mim</h2>
           <p className="text-gray-300 text-center text-[11px] md:text-xs leading-relaxed mb-2 max-w-2xl mx-auto">
-            Desenvolvedor apaixonado por criar soluções inovadoras e eficientes. 
-            Especializado em desenvolvimento web moderno com foco em experiência do usuário e performance. 
-            Trabalho principalmente com tecnologias JavaScript/TypeScript e tenho experiência significativa 
-            com bots do Discord e aplicações web.
+            Estudante de Análise e Desenvolvimento de Sistemas na Unicesumar, com formatura prevista para 2028.
+            Programo em Python, JavaScript e C e estudo cibersegurança. Busco estágio ou vaga júnior em
+            back-end, suporte ou segurança da informação.
           </p>
           
           <div className="mt-2">

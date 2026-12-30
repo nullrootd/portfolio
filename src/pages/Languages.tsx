@@ -3,9 +3,7 @@ import React from 'react';
 interface Language {
   name: string;
   icon: string;
-  level: number; // 0-100
   description: string;
-  color: string;
 }
 
 const Languages: React.FC = () => {
@@ -13,30 +11,17 @@ const Languages: React.FC = () => {
     {
       name: 'Python',
       icon: '🐍',
-      level: 85,
-      description: 'Desenvolvimento backend, automação e scripts',
-      color: '#3776ab'
+      description: 'Automação, scripts e estudos de cibersegurança'
     },
     {
-      name: 'TypeScript',
+      name: 'JavaScript',
       icon: '📘',
-      level: 90,
-      description: 'Desenvolvimento web full-stack e aplicações modernas',
-      color: '#3178c6'
+      description: 'Aplicações web e estudos com React'
     },
     {
-      name: 'C++',
+      name: 'C',
       icon: '⚙️',
-      level: 75,
-      description: 'Programação de sistemas e performance crítica',
-      color: '#00599c'
-    },
-    {
-      name: 'C#',
-      icon: '💜',
-      level: 80,
-      description: 'Desenvolvimento .NET e aplicações desktop',
-      color: '#239120'
+      description: 'Fundamentos e programação de baixo nível'
     }
   ];
 
@@ -48,7 +33,7 @@ const Languages: React.FC = () => {
             LINGUAGENS
           </h2>
           <p className="text-gray-400 text-sm font-mono">
-            Tecnologias que domino
+            Linguagens que uso e estudo
           </p>
         </div>
 
@@ -71,21 +56,6 @@ const Languages: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-mono text-gray-500">
-                  {lang.level}%
-                </span>
-              </div>
-
-              {/* Barra de progresso */}
-              <div className="relative h-2 bg-[#111111] border border-[#2a2a2a] rounded-sm overflow-hidden">
-                <div
-                  className="absolute left-0 top-0 h-full transition-all duration-1000"
-                  style={{
-                    width: `${lang.level}%`,
-                    backgroundColor: lang.color,
-                    boxShadow: `0 0 8px ${lang.color}40`
-                  }}
-                />
               </div>
             </div>
           ))}
