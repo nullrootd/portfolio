@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HiHome } from 'react-icons/hi';
-import { FaCode } from 'react-icons/fa';
-import { FaHeart } from 'react-icons/fa';
+import { FaCode, FaEnvelope, FaFolderOpen } from 'react-icons/fa';
 import Home from './pages/Home';
 import Languages from './pages/Languages';
-import Relationship from './pages/Relationship';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
 import Entrance from './pages/Entrance';
 import { AudioProvider } from './contexts/AudioContext';
 import './App.css';
 
-type PageId = 'inicio' | 'linguagens' | 'namoro';
+type PageId = 'inicio' | 'linguagens' | 'projetos' | 'contato';
 
 const Portfolio: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<PageId>('inicio');
@@ -37,8 +37,10 @@ const Portfolio: React.FC = () => {
         return <Home />;
       case 'linguagens':
         return <Languages />;
-      case 'namoro':
-        return <Relationship />;
+      case 'projetos':
+        return <Projects />;
+      case 'contato':
+        return <Contact />;
       default:
         return <Home />;
     }
@@ -56,6 +58,8 @@ const Portfolio: React.FC = () => {
                 }`}
                 onClick={() => changePage('inicio')}
                 disabled={isTransitioning}
+                aria-label="Início"
+                title="Início"
               >
                 {/* @ts-expect-error - react-icons type issue with strict mode */}
                 <HiHome className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
@@ -66,19 +70,35 @@ const Portfolio: React.FC = () => {
                 }`}
                 onClick={() => changePage('linguagens')}
                 disabled={isTransitioning}
+                aria-label="Linguagens"
+                title="Linguagens"
               >
                 {/* @ts-expect-error - react-icons type issue with strict mode */}
                 <FaCode className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
               </button>
               <button
                 className={`menu-btn relative group ${
-                  currentPage === 'namoro' ? ' active' : ''
+                  currentPage === 'projetos' ? ' active' : ''
                 }`}
-                onClick={() => changePage('namoro')}
+                onClick={() => changePage('projetos')}
                 disabled={isTransitioning}
+                aria-label="Projetos"
+                title="Projetos"
               >
                 {/* @ts-expect-error - react-icons type issue with strict mode */}
-                <FaHeart className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
+                <FaFolderOpen className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
+              </button>
+              <button
+                className={`menu-btn relative group ${
+                  currentPage === 'contato' ? ' active' : ''
+                }`}
+                onClick={() => changePage('contato')}
+                disabled={isTransitioning}
+                aria-label="Contato"
+                title="Contato"
+              >
+                {/* @ts-expect-error - react-icons type issue with strict mode */}
+                <FaEnvelope className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
               </button>
             </div>
           </div>
@@ -86,7 +106,7 @@ const Portfolio: React.FC = () => {
         
         <main className="h-screen pt-14 overflow-hidden">
           <div 
-            className={`page-container h-full transition-opacity duration-300 ${
+            className={`page-container h-full overflow-y-auto transition-opacity duration-300 ${
               isTransitioning ? 'opacity-0' : 'opacity-100'
             }`}
           >
