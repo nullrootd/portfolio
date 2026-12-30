@@ -1,134 +1,216 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { HiHome } from 'react-icons/hi';
-import { FaCode, FaEnvelope, FaFolderOpen } from 'react-icons/fa';
-import Home from './pages/Home';
-import Languages from './pages/Languages';
-import Projects from './pages/Projects';
-import Contact from './pages/Contact';
-import Entrance from './pages/Entrance';
-import { AudioProvider } from './contexts/AudioContext';
-import './App.css';
+import React from 'react';
+import Baralho from './Baralho';
 
-type PageId = 'inicio' | 'linguagens' | 'projetos' | 'contato';
+const GITHUB = 'https://github.com/nullrootd';
+const DISCORD = 'https://discord.com/users/936545483378290708';
 
-const Portfolio: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageId>('inicio');
-  const [isTransitioning, setIsTransitioning] = useState(false);
+const CODIGO = `def draw_card(self, deck):
+  if deck:
+    card = deal_card(deck)
+    self.hand.append(card)
+    print(f'{self.name} drew {card}')
+  else:
+    print('No more cards inside the deck.')`;
 
-  const changePage = (pageId: PageId) => {
-    if (pageId === currentPage || isTransitioning) return;
+const ETAPAS = [
+  'Localiza a GameAssembly.dll na memória do jogo',
+  'Conecta ao runtime IL2CPP',
+  'Instala os hooks com MinHook',
+  'Oferece uma API simples para quem cria mods',
+];
 
-    setIsTransitioning(true);
-    
-    // Fade out
-    setTimeout(() => {
-      setCurrentPage(pageId);
-      // Fade in
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 50);
-    }, 300);
-  };
+const ESTADOS = [
+  { nome: 'Doado', classe: 'doado', ate: 52 },
+  { nome: 'Pronto para doar', classe: 'pronto', ate: 61 },
+  { nome: 'Encontrado', classe: 'encontrado', ate: 74 },
+  { nome: 'Faltando', classe: 'faltando', ate: 95 },
+];
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'inicio':
-        return <Home />;
-      case 'linguagens':
-        return <Languages />;
-      case 'projetos':
-        return <Projects />;
-      case 'contato':
-        return <Contact />;
-      default:
-        return <Home />;
-    }
-  };
+const LINGUAGENS = [
+  { nome: 'Python', uso: 'Automação, scripts e estudos de cibersegurança' },
+  { nome: 'JavaScript', uso: 'Aplicações web e estudos com React' },
+  { nome: 'C', uso: 'Fundamentos e programação de baixo nível' },
+];
 
-  return (
-    <div className="min-h-screen text-white relative overflow-hidden bg-gradient-to-br from-[#0a0a0a] via-[#111111] to-[#0a0a0a]">
-      <div className="relative z-10">
-        <nav className="fixed top-0 left-0 w-full z-50 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-[#2a2a2a]">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex justify-center items-center h-14 gap-2 md:gap-4">
-              <button
-                className={`menu-btn relative group ${
-                  currentPage === 'inicio' ? ' active' : ''
-                }`}
-                onClick={() => changePage('inicio')}
-                disabled={isTransitioning}
-                aria-label="Início"
-                title="Início"
-              >
-                {/* @ts-expect-error - react-icons type issue with strict mode */}
-                <HiHome className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
-              </button>
-              <button
-                className={`menu-btn relative group ${
-                  currentPage === 'linguagens' ? ' active' : ''
-                }`}
-                onClick={() => changePage('linguagens')}
-                disabled={isTransitioning}
-                aria-label="Linguagens"
-                title="Linguagens"
-              >
-                {/* @ts-expect-error - react-icons type issue with strict mode */}
-                <FaCode className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
-              </button>
-              <button
-                className={`menu-btn relative group ${
-                  currentPage === 'projetos' ? ' active' : ''
-                }`}
-                onClick={() => changePage('projetos')}
-                disabled={isTransitioning}
-                aria-label="Projetos"
-                title="Projetos"
-              >
-                {/* @ts-expect-error - react-icons type issue with strict mode */}
-                <FaFolderOpen className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
-              </button>
-              <button
-                className={`menu-btn relative group ${
-                  currentPage === 'contato' ? ' active' : ''
-                }`}
-                onClick={() => changePage('contato')}
-                disabled={isTransitioning}
-                aria-label="Contato"
-                title="Contato"
-              >
-                {/* @ts-expect-error - react-icons type issue with strict mode */}
-                <FaEnvelope className="w-5 h-5 md:w-6 md:h-6 text-white transition-all duration-300 group-hover:scale-110" />
-              </button>
+const ESTUDOS = [
+  'Segurança de aplicações web',
+  'Coleta de informações e análise de vulnerabilidades',
+  'Active Directory, em laboratório próprio',
+];
+
+const Externo: React.FC<{ href: string; className?: string; children: React.ReactNode }> = ({
+  href,
+  className,
+  children,
+}) => (
+  <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
+);
+
+const Projeto: React.FC<{
+  nome: string;
+  tecnologias: string;
+  repositorio: string;
+  resumo: string;
+  children: React.ReactNode;
+}> = ({ nome, tecnologias, repositorio, resumo, children }) => (
+  <article className="projeto">
+    <div className="texto">
+      <h3>{nome}</h3>
+      <p className="tecnologias">{tecnologias}</p>
+      <p>{resumo}</p>
+      <Externo className="link" href={`${GITHUB}/${repositorio}`}>
+        Ver {nome} no GitHub
+      </Externo>
+    </div>
+    <div className="imagem">{children}</div>
+  </article>
+);
+
+const App: React.FC = () => (
+  <>
+    <a className="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header className="topo faixa">
+      <a className="nome" href="#inicio">Victor</a>
+      <nav aria-label="Seções">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section id="inicio" className="abertura faixa">
+        <div className="largura">
+          <div className="apresentacao">
+            <h1>Oi, eu sou o Victor. Estudo ADS e programo em Python, JavaScript e C.</h1>
+            <p>
+              Busco estágio ou vaga júnior em <span className="junto">back-end</span>, suporte ou
+              segurança da informação.
+            </p>
+            <div className="acoes">
+              <a className="botao claro" href="#projetos">Ver projetos</a>
+              <Externo className="botao vazado" href={GITHUB}>Abrir GitHub</Externo>
             </div>
           </div>
-        </nav>
-        
-        <main className="h-screen pt-14 overflow-hidden">
-          <div 
-            className={`page-container h-full overflow-y-auto transition-opacity duration-300 ${
-              isTransitioning ? 'opacity-0' : 'opacity-100'
-            }`}
-          >
-            {renderPage()}
-          </div>
-        </main>
-      </div>
-    </div>
-  );
-};
+          <Baralho />
+        </div>
+      </section>
 
-const App: React.FC = () => {
-  return (
-    <AudioProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Entrance />} />
-          <Route path="/portfolio/*" element={<Portfolio />} />
-        </Routes>
-      </Router>
-    </AudioProvider>
-  );
-};
+      <section id="projetos" className="faixa">
+        <div className="largura">
+          <h2>Projetos</h2>
+
+          <Projeto
+            nome="Card Game Engine"
+            tecnologias="Python"
+            repositorio="card-game-engine"
+            resumo="Um baralho de 52 cartas com jogadores, compra e mão, para praticar orientação a objetos. As cartas do início desta página seguem a mesma lógica."
+          >
+            <pre className="codigo" tabIndex={0} aria-label="Trecho do código em Python">
+              <code>{CODIGO}</code>
+            </pre>
+          </Projeto>
+
+          <Projeto
+            nome="Gunther's Guide"
+            tecnologias="C#, .NET e SMAPI"
+            repositorio="Stardew-Museum-Tip-PT-BR"
+            resumo="Mod para Stardew Valley que acompanha os 95 itens do museu sem sair do jogo, com busca, filtros e um aviso quando há itens prontos para doar."
+          >
+            <figure className="museu">
+              <div className="itens" aria-hidden="true">
+                {Array.from({ length: 95 }, (_, i) => {
+                  const estado = ESTADOS.filter((e) => i < e.ate)[0];
+                  return <i key={i} className={estado.classe} />;
+                })}
+              </div>
+              <ul>
+                {ESTADOS.map((estado) => (
+                  <li key={estado.nome}>
+                    <i className={estado.classe} aria-hidden="true" />
+                    {estado.nome}
+                  </li>
+                ))}
+              </ul>
+              <figcaption>Exemplo de coleção: cada quadrado é um dos 95 itens.</figcaption>
+            </figure>
+          </Projeto>
+
+          <Projeto
+            nome="Bridgenautica"
+            tecnologias="C++, CMake e MinHook"
+            repositorio="bridgenautica"
+            resumo="SDK de código aberto para criar mods de Subnautica. Pode ser compilado e testado sem ter o jogo instalado."
+          >
+            <ol className="etapas">
+              {ETAPAS.map((etapa) => (
+                <li key={etapa}>{etapa}</li>
+              ))}
+            </ol>
+          </Projeto>
+
+          <p className="outros">
+            Também fiz estudos menores em React:{' '}
+            <Externo href={`${GITHUB}/todolist-react`}>lista de tarefas</Externo> e{' '}
+            <Externo href={`${GITHUB}/counter-tsx`}>contador em TypeScript</Externo>.
+          </p>
+        </div>
+      </section>
+
+      <section id="sobre" className="sobre faixa">
+        <div className="largura">
+          <div>
+            <h2>Sobre mim</h2>
+            <p>
+              Curso Análise e Desenvolvimento de Sistemas na Unicesumar, com formatura prevista
+              para 2028.
+            </p>
+            <p>
+              Moro em Assis, SP, e tenho disponibilidade para mudança para Fortaleza, CE, e para
+              trabalho remoto.
+            </p>
+          </div>
+          <div>
+            <h3>Linguagens</h3>
+            <dl>
+              {LINGUAGENS.map((linguagem) => (
+                <div key={linguagem.nome}>
+                  <dt>{linguagem.nome}</dt>
+                  <dd>{linguagem.uso}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>Estudando agora</h3>
+            <ul>
+              {ESTUDOS.map((estudo) => (
+                <li key={estudo}>{estudo}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" className="contato faixa">
+        <div className="largura">
+          <h2>Tem uma vaga ou quer conversar sobre um projeto?</h2>
+          <div className="acoes">
+            <Externo className="botao claro" href={DISCORD}>Falar no Discord</Externo>
+            <Externo className="botao vazado" href={GITHUB}>Abrir GitHub</Externo>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer className="rodape faixa">
+      <p>Victor, {new Date().getFullYear()}</p>
+      <Externo href={`${GITHUB}/portfolio`}>Código deste site</Externo>
+    </footer>
+  </>
+);
 
 export default App;
